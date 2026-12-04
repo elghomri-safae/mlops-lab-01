@@ -261,6 +261,11 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         - 400 si une erreur survient lors de la prédiction.
     """
     request_id = req.request_id or str(uuid4())
+    if not req.plan_type.strip() or not req.region.strip():
+     raise HTTPException(
+        status_code=400,
+        detail="plan_type and region must not be empty"
+     )
     try:
         model_name, model = load_model_if_needed()
     except Exception as exc:
