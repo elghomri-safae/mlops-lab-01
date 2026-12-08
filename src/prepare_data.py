@@ -220,12 +220,13 @@ def compute_numeric_stats(
 
 
 def main() -> None:
+    print("[INFO] Préparation des données en cours")
+
     if not RAW_PATH.exists():
         raise FileNotFoundError(
             f"Fichier brut introuvable : {RAW_PATH}. "
             "Exécutez d'abord le script de génération."
         )
-
 
     # Preserve the region code "NA".
     df_raw = pd.read_csv(
@@ -234,17 +235,13 @@ def main() -> None:
         na_values=[""],
     )
 
-
     df_clean = clean_raw_data(df_raw)
     data_quality_checks(df_clean)
-
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     df_clean.to_csv(PROCESSED_PATH, index=False)
 
-
     print(f"[OK] Fichier prétraité généré : {PROCESSED_PATH}")
-
 
 
 if __name__ == "__main__":
