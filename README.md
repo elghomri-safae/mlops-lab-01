@@ -63,3 +63,7 @@ Les métriques d'évaluation sont générées dans `reports/metrics.json`.
 ## Objectif
 
 L'objectif est de versionner le pipeline et de suivre les résultats des expériences ML grâce à DVC et Git.
+
+## Test GitHub Actions
+
+Cette modification permet de tester le workflow CI sur une branche feature.
